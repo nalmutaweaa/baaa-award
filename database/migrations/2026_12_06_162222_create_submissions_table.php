@@ -24,6 +24,8 @@ return new class extends Migration
             $table->string('research_title');
             $table->string('research_path');
 
+            $table->unsignedTinyInteger('panel')->nullable();
+
 
         });
     }
