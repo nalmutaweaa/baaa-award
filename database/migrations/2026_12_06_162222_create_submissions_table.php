@@ -23,6 +23,9 @@ return new class extends Migration
             $table->string('supervisor_name');
             $table->string('research_title');
             $table->string('research_path');
+            $table->text('comment')->nullable(); #no limit on the comment length
+
+            $table->softDeletes(); #to allow soft deletion of submissions
 
             $table->unsignedTinyInteger('panel')->nullable();
 

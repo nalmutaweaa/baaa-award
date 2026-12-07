@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Submissions extends Model
 {
+    use SoftDeletes;
+    protected $table = 'submissions';
     protected $fillable = [
         'full_name',
         'phone',
@@ -15,6 +18,9 @@ class Submissions extends Model
         'college',
         'supervisor_name',
         'research_title',
-        'research_path'
+        'research_path',
+        'comment'
     ];
+
+    
 }

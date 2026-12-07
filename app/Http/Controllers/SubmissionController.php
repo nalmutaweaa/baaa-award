@@ -25,6 +25,7 @@ class SubmissionController extends Controller
             'supervisor_name' => 'required|string|max:255',
             'research_title' => 'required|string|max:255',
             'research' => 'required|file|mimes:pdf|max:10240', 
+            'comment' => 'nullable|string|max:1000'
         ]);
 
         // 

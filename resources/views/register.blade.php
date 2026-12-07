@@ -38,6 +38,8 @@
 
     <label>Upload File (PDF):</label>
     <input type="file" name="research" accept=".pdf" required><br>
+    <label>Comment:</label>
+    <textarea name="comment">{{ old('comment') }}</textarea><br>
 
     <button type="submit">Submit</button>
 </form>
