@@ -41,7 +41,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
 });
 
 #judge pages (logged in only)
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'judge'])->group(function () {
     Route::get('/judge', [ScoringController::class, 'index']); #my submissions
     Route::get('/judge/pdf/{id}', [ScoringController::class, 'openPdf']); #open pdf
     Route::post('/judge/score/{id}', [ScoringController::class, 'store']); #save score

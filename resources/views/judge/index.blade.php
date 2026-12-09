@@ -1,6 +1,18 @@
 <h1>Welcome, {{ $judge->name }}</h1>
 <p>Panel {{ $judge->panel }} – {{ $submissions->count() }} submissions</p>
 
+<div style="display:flex; gap:10px;">
+    <div style="border:1px solid #ccc; padding:10px;">
+        <strong>{{ $submissions->count() }}</strong><br>Total
+    </div>
+    <div style="border:1px solid #ccc; padding:10px;">
+        <strong>{{ $myScores->count() }}</strong><br>Done
+    </div>
+    <div style="border:1px solid #ccc; padding:10px;">
+        <strong>{{ $submissions->count() - $myScores->count() }}</strong><br>Remaining
+    </div>
+</div>
+
 <form method="POST" action="/logout">
     @csrf
     <button type="submit">Log out</button>
@@ -33,7 +45,11 @@
                 @csrf
                 <td>
                     <input type="number" name="score" min="0" max="20" step="0.01"
-                           value="{{ $myScore->score ?? '' }}" required>
+                           value="{{ $myScore->score ?? '' }}" >
+                    <br>
+                <label> 
+                    <input type="checkbox" name="flagged" value="1"@checked($myScore?->flagged)> Report issue
+                </label>
                 </td>
                 <td>
                     <textarea name="comments">{{ $myScore->comments ?? '' }}</textarea>

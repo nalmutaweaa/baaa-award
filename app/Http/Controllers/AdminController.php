@@ -105,23 +105,33 @@ class AdminController extends Controller
     #results per panel
     public function results(Request $request)
     {
-        #panels come from the judges
+    #panels come from the judges
         $panels = User::where('role', 'judge')->whereNotNull('panel')->distinct()->orderBy('panel')->pluck('panel');
 
-        #chosen panel from dropdown, first panel by default
-        $panel = $request->query('panel', $panels->first());
+        #how many judges each panel has, like [1 => 2, 2 => 2, 3 => 2]
+        $judgeCounts = User::where('role', 'judge')->selectRaw('panel, count(*) as total')->groupBy('panel')->pluck('total', 'panel');
 
-        #judges of this panel
-        $judges = User::where('role', 'judge')->where('panel', $panel)->get();
+        #chosen from dropdown, all by default
+        $panel = $request->query('panel', 'all');
 
-        #submissions with their scores and average, highest first
-        $submissions = Submissions::where('panel', $panel)
-            ->with('scores')
+        $query = Submissions::whereNotNull('panel')
+            ->with('scores.user')
             ->withAvg('scores', 'score')
-            ->withCount('scores')
-            ->orderByDesc('scores_avg_score')
-            ->get();
+            ->withCount('scores');
 
-        return view('admin.results', compact('panels', 'panel', 'judges', 'submissions'));
+        if ($panel !== 'all') {
+            $query->where('panel', $panel);
+        }
+
+        $submissions = $query->orderBy('panel')->orderByDesc('scores_avg_score')->get();
+
+        #rank inside each panel (1, 2, 3...)
+        foreach ($submissions->groupBy('panel') as $items) {
+            foreach ($items->values() as $i => $submission) {
+                $submission->rank = $i + 1;
+            }
+        }
+
+        return view('admin.results', compact('panels', 'panel', 'judgeCounts', 'submissions'));
+        }
     }
-}

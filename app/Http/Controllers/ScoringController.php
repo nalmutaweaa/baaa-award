@@ -29,13 +29,17 @@ class ScoringController extends Controller
         $submission = Submissions::where('panel', auth()->user()->panel)->findOrFail($id);
         #store 
         $data = $request->validate([
-            'score' => 'required|numeric|min:0|max:20', #out of 20
+            'score' =>'nullable|required_unless:flagged,1|numeric|min:0|max:20', #out of 20
             'comments' => 'nullable|string|max:1000',
         ]);
-        
+        $flagged = $request->has('flagged'); #ture if ticked
+
         Score::updateOrCreate(
-            ['submission_id' => $submission->id, 'user_id' => auth()->user()->id],
-            ['score' => $data['score'], 'comments' => $data['comments']]
+            ['submission_id' => $submission->id, 'user_id' => auth()->id()],
+            ['score' => $flagged ? null :$data['score'],
+             'comments' => $data['comments'] ?? null,
+             'flagged' => $flagged
+             ]
         );
 
         return redirect('/judge')->with('success','Score saved for submission #' . $submission->id);
