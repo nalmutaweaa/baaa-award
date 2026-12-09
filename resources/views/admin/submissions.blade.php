@@ -1,11 +1,12 @@
-<h1>Admin Panel</h1>
+@include('partials.admin-menu')
+<h1>Submissions</h1>
 
 @if (session('success'))
     <p>{{ session('success') }}</p>
 @endif
 
 <p>Total Submissions: {{ $submissions->count() }}</p>
-<a href="admin/trash">🗑️ Deleted submissions</a>
+<a href="/admin/trash">🗑️ Deleted submissions</a>
 <table border="1" cellpadding="6">
     <tr>
         <th>ID</th>
@@ -20,6 +21,7 @@
         <th>Comments</th>
         <th>Actions</th>
         <th>Date</th>
+        <th>Panel</th>
 
     </tr>
     @foreach ($submissions as $submission)
@@ -45,6 +47,7 @@
                 </form>
             </td>
             <td>{{ $submission->created_at->format('d M Y, H:i') }}</td>
+            <td>{{ $submission->panel ?? 'Not assigned' }}</td>
         </tr>
         @endforeach
 </table>

@@ -15,11 +15,11 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->foreignId('submission_id')->constrained('submissions')->onDelete('cascade');
-            $table->foreignId('judge_id')->constrained('judges')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->decimal('score', 5, 2);
             $table->string('comments')->nullable();
 
-            $table->unique(['submission_id', 'judge_id']);
+            $table->unique(['submission_id', 'user_id']);
         });
     }
 

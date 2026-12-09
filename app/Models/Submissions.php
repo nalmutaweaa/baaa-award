@@ -22,5 +22,9 @@ class Submissions extends Model
         'comment'
     ];
 
-    
+    //1 submission can have many scores from different judges
+    public function scores()
+    {
+        return $this->hasMany(Score::class, 'submission_id');
+    }
 }
