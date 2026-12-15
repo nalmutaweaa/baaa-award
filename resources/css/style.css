@@ -1,0 +1,89 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* the big card */
+.card {
+    display: flex;
+    width: 900px;
+    max-width: 95%;
+    background: #f3e9e7;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* left red side */
+.side {
+    width: 35%;
+    background: #C8202F;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+/* right form side */
+.form-side {
+    width: 65%;
+    padding: 40px;
+}
+
+/* two inputs next to each other */
+.row {
+    display: flex;
+    gap: 20px;
+}
+.row .field {
+    flex: 1;
+}
+
+.field {
+    margin-bottom: 15px;
+}
+.field label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.btn {
+    background: #3a2a2a;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.error {
+    color: #C8202F;
+    font-size: 13px;
+}
+.success {
+    color: green;
+}
+
+/* phones: stack the sides */
+@media (max-width: 700px) {
+    .card { flex-direction: column; }
+    .side, .form-side { width: 100%; }
+    .row { flex-direction: column; gap: 0; }
+}

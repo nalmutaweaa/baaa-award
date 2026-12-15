@@ -1,11 +1,10 @@
-<nav>
-    <a href="/admin">Dashboard</a> |
-    <a href="/admin/submissions">Submissions</a> |
-    <a href="/admin/judges">Judges</a> |
+<div class="nav">
+    <a href="/admin">Dashboard</a>
+    <a href="/admin/submissions">Submissions</a>
+    <a href="/admin/judges">Judges</a>
     <a href="/admin/results">Results</a>
-    <form method="POST" action="/logout" style="display:inline">
+    <form method="POST" action="/logout">
         @csrf
-        <button type="submit">Log out</button>
+        <button type="submit" class="btn-small">Log out</button>
     </form>
-</nav>
-<hr>
+</div>

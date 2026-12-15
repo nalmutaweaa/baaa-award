@@ -44,4 +44,11 @@ class ScoringController extends Controller
 
         return redirect('/judge')->with('success','Score saved for submission #' . $submission->id);
     }
+
+    //download the presentation, only for their own panel
+    public function openPresentation($id)
+    {
+        $submission = Submissions::where('panel', auth()->user()->panel)->findOrFail($id);
+        return Storage::download($submission->presentation_path);
+    }
 }

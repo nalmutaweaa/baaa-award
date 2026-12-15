@@ -25,6 +25,12 @@ return new class extends Migration
             $table->string('research_path');
             $table->text('comment')->nullable(); #no limit on the comment length
 
+            # new fileds
+            $table->string('presentation_path'); #pptx file
+            $table->string('academic_level'); #bachelor or master
+            $table->string('submission_type')->default('individual'); #individual or group
+            $table->text('team_members')->nullable(); #only for groups
+
             $table->softDeletes(); #to allow soft deletion of submissions
 
             $table->unsignedTinyInteger('panel')->nullable();

@@ -19,7 +19,9 @@ class Submissions extends Model
         'supervisor_name',
         'research_title',
         'research_path',
-        'comment'
+        'comment', 
+        'presentation_path', 'academic_level', 'submission_type', 'team_members',
+
     ];
 
     //1 submission can have many scores from different judges

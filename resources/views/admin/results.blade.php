@@ -1,9 +1,12 @@
+@extends('layouts.app')
+
+@section('content')
 @include('partials.admin-menu')
 
-<h1>Results</h1>
+<h2>Results</h2>
 
-<form method="GET" action="/admin/results">
-    <label>Show:</label>
+<form method="GET" action="/admin/results" class="field" style="max-width: 250px;">
+    <label>Show</label>
     <select name="panel" onchange="this.form.submit()">
         <option value="all" @selected($panel == 'all')>All submissions</option>
         @foreach ($panels as $p)
@@ -24,15 +27,16 @@
 @endphp
 
 <h3>{{ $panel == 'all' ? 'All panels' : 'Panel ' . $panel }} overview</h3>
-<div style="display:flex; gap:10px;">
-    <div style="border:1px solid #ccc; padding:10px;"><strong>{{ $total }}</strong><br>Submissions</div>
-    <div style="border:1px solid #ccc; padding:10px;"><strong>{{ $completed }}</strong><br>Completed</div>
-    <div style="border:1px solid #ccc; padding:10px;"><strong>{{ $inProgress }}</strong><br>In progress</div>
-    <div style="border:1px solid #ccc; padding:10px;"><strong>{{ $notStarted }}</strong><br>Not started</div>
-    <div style="border:1px solid #ccc; padding:10px;"><strong>{{ $flagged }}</strong><br>Flagged</div>
+<div class="stats">
+    <div class="stat"><strong>{{ $total }}</strong><span>Submissions</span></div>
+    <div class="stat"><strong>{{ $completed }}</strong><span>Completed</span></div>
+    <div class="stat"><strong>{{ $inProgress }}</strong><span>In progress</span></div>
+    <div class="stat"><strong>{{ $notStarted }}</strong><span>Not started</span></div>
+    <div class="stat"><strong>{{ $flagged }}</strong><span>Flagged</span></div>
 </div>
 
-<table border="1" cellpadding="6">
+<div class="table-wrap">
+<table>
     <tr>
         <th>Panel</th>
         <th>Rank</th>
@@ -50,16 +54,16 @@
             $isFlagged = $submission->scores->contains('flagged', true);
 
             if ($isFlagged) {
-                $color = 'background:#ffe8b3'; #amber flagged
+                $color = 'row-flag'; #amber flagged
             } elseif ($submission->rank <= 5 && $isCompleted($submission)) {
-                $color = 'background:#c8f7c5'; #green top 5 of its panel
+                $color = 'row-top'; #green top 5 of its panel
             } elseif ($submission->scores_count == 0) {
-                $color = 'color:#999'; #gray not graded
+                $color = 'row-none'; #gray not graded
             } else {
                 $color = ''; #white
             }
         @endphp
-        <tr style="{{ $color }}">
+        <tr class="{{ $color }}">
             <td>{{ $submission->panel }}</td>
             <td>{{ $submission->rank }}</td>
             <td>{{ $submission->id }}</td>
@@ -76,5 +80,7 @@
         </tr>
     @endforeach
 </table>
+</div>
 
-<p>🟩 Top 5 of each panel (completed) · ⬜ Graded · 🟧 Flagged · Gray = not graded</p>
+<p class="hint">🟩 Top 5 of each panel (completed) · ⬜ Graded · 🟧 Flagged · Gray = not graded</p>
+@endsection

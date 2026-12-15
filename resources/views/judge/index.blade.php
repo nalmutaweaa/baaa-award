@@ -1,38 +1,31 @@
-<h1>Welcome, {{ $judge->name }}</h1>
-<p>Panel {{ $judge->panel }} – {{ $submissions->count() }} submissions</p>
+@extends('layouts.app')
 
-<div style="display:flex; gap:10px;">
-    <div style="border:1px solid #ccc; padding:10px;">
-        <strong>{{ $submissions->count() }}</strong><br>Total
-    </div>
-    <div style="border:1px solid #ccc; padding:10px;">
-        <strong>{{ $myScores->count() }}</strong><br>Done
-    </div>
-    <div style="border:1px solid #ccc; padding:10px;">
-        <strong>{{ $submissions->count() - $myScores->count() }}</strong><br>Remaining
-    </div>
+@section('content')
+
+<div class="nav">
+    <span>Welcome, <strong>{{ $judge->name }}</strong> · Panel {{ $judge->panel }}</span>
+    <form method="POST" action="/logout">
+        @csrf
+        <button type="submit" class="btn-small">Log out</button>
+    </form>
 </div>
 
-<form method="POST" action="/logout">
-    @csrf
-    <button type="submit">Log out</button>
-</form>
+<div class="stats">
+    <div class="stat"><strong>{{ $submissions->count() }}</strong><span>Total</span></div>
+    <div class="stat"><strong>{{ $myScores->count() }}</strong><span>Done</span></div>
+    <div class="stat"><strong>{{ $submissions->count() - $myScores->count() }}</strong><span>Remaining</span></div>
+</div>
 
-@if (session('success'))
-    <p style="color:green">{{ session('success') }}</p>
-@endif
+<p class="hint">Score each research out of 20. If there is a problem with a submission, tick "Report issue" instead of scoring.</p>
 
-@if ($errors->any())
-    <p style="color:red">{{ $errors->first() }}</p>
-@endif
-
-<table border="1" cellpadding="6">
+<div class="table-wrap">
+<table>
     <tr>
         <th>ID</th>
         <th>Research Title</th>
-        <th>File</th>
+        <th>Files</th>
         <th>Score (out of 20)</th>
-        <th>Comments</th>
+        <th>Comment</th>
         <th></th>
     </tr>
     @foreach ($submissions as $submission)
@@ -40,25 +33,32 @@
         <tr>
             <td>{{ $submission->id }}</td>
             <td>{{ $submission->research_title }}</td>
-            <td><a href="/judge/pdf/{{ $submission->id }}" target="_blank">View PDF</a></td>
+            <td>
+                <a href="/judge/pdf/{{ $submission->id }}" target="_blank">PDF</a><br>
+                <a href="/judge/presentation/{{ $submission->id }}">PPTX</a>
+            </td>
             <form method="POST" action="/judge/score/{{ $submission->id }}">
                 @csrf
                 <td>
                     <input type="number" name="score" min="0" max="20" step="0.01"
-                           value="{{ $myScore->score ?? '' }}" >
+                           value="{{ $myScore->score ?? '' }}"
+                           style="width:90px; padding:8px; border:1px solid #ddd; border-radius:6px;">
                     <br>
-                <label> 
-                    <input type="checkbox" name="flagged" value="1"@checked($myScore?->flagged)> Report issue
-                </label>
+                    <label class="choice" style="margin-top:6px;">
+                        <input type="checkbox" name="flagged" value="1" @checked($myScore?->flagged)> Report issue
+                    </label>
                 </td>
                 <td>
-                    <textarea name="comments">{{ $myScore->comments ?? '' }}</textarea>
+                    <textarea name="comments" placeholder="Optional"
+                              style="width:100%; min-height:50px; padding:8px; border:1px solid #ddd; border-radius:6px; font-family:inherit;">{{ $myScore->comments ?? '' }}</textarea>
                 </td>
                 <td>
-                    <button type="submit">Save</button>
+                    <button type="submit" class="btn-small">Save</button>
                     @if ($myScore) ✅ @endif
                 </td>
             </form>
         </tr>
     @endforeach
 </table>
+</div>
+@endsection

@@ -1,0 +1,215 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f7f7f7;
+    color: #222;
+}
+
+/* top red bar */
+.header {
+    background: #C8202F;
+    color: white;
+    padding: 18px 24px;
+    text-align: center;
+}
+.header h1 { margin: 0; font-size: 22px; font-weight: 500; }
+.header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+
+/* the white card */
+.container {
+    max-width: 760px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* each numbered section */
+.section { margin-bottom: 28px; }
+.section h2 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #C8202F;
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+/* two fields side by side */
+.row { display: flex; gap: 16px; }
+.row .field { flex: 1; }
+
+.field { margin-bottom: 14px; }
+.field label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: #555;
+}
+.field input[type="text"],
+.field input[type="email"],
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: #C8202F;
+}
+.field textarea { min-height: 70px; }
+
+/* radio and checkbox labels */
+.choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 20px;
+    font-size: 14px;
+}
+.terms {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    color: #555;
+}
+
+.hint { font-size: 12px; color: #888; }
+
+.btn {
+    background: #C8202F;
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+.btn:hover { background: #a51a26; }
+
+/* messages */
+.success {
+    background: #e8f6ea;
+    color: #1e7b34;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+.errors {
+    background: #fdecee;
+    color: #C8202F;
+    padding: 12px 12px 12px 30px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* phones */
+@media (max-width: 600px) {
+    .row { flex-direction: column; gap: 0; }
+    .container { margin: 0; border-radius: 0; padding: 20px; }
+}
+
+/* wider card for tables */
+.container.wide { max-width: 1200px; }
+
+/* admin menu */
+.nav {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #eee;
+}
+.nav a {
+    text-decoration: none;
+    color: #555;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.nav a:hover { background: #fdecee; color: #C8202F; }
+.nav form { margin-left: auto; }
+
+/* tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+th {
+    text-align: left;
+    background: #fafafa;
+    color: #555;
+    font-weight: 500;
+    padding: 10px;
+    border-bottom: 2px solid #eee;
+}
+td {
+    padding: 10px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: top;
+}
+td a { color: #C8202F; }
+
+/* scroll tables sideways on phones */
+.table-wrap { overflow-x: auto; }
+
+/* small buttons inside tables */
+.btn-small {
+    background: white;
+    color: #C8202F;
+    border: 1px solid #C8202F;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.btn-small:hover { background: #C8202F; color: white; }
+
+/* stat boxes */
+.stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.stat {
+    flex: 1;
+    min-width: 120px;
+    background: #fafafa;
+    border-radius: 8px;
+    padding: 14px;
+}
+.stat strong { display: block; font-size: 24px; color: #C8202F; }
+.stat span { font-size: 13px; color: #777; }
+
+/* dashboard cards */
+.cards { display: flex; gap: 16px; flex-wrap: wrap; }
+.cards a {
+    flex: 1;
+    min-width: 180px;
+    text-decoration: none;
+    color: #222;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+}
+.cards a:hover { border-color: #C8202F; color: #C8202F; }
+
+/* results row colors */
+.row-top { background: #e8f6ea; }
+.row-flag { background: #fff4e0; }
+.row-none { color: #aaa; }

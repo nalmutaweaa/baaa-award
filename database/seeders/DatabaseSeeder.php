@@ -53,6 +53,9 @@ foreach ($titles as $i => $title) {
         'supervisor_name' => 'Dr. Test',
         'research_title' => $title,
         'research_path' => 'submissions/sample.pdf',
+        'presentation_path' => 'submissions/sample.pdf',
+        'academic_level' => 'Bachelor',
+        'submission_type' => 'individual',  
     ]);
 }
     }

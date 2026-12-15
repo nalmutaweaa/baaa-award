@@ -1,53 +1,72 @@
+@extends('layouts.app')
+
+@section('content')
 @include('partials.admin-menu')
-<h1>Submissions</h1>
 
-@if (session('success'))
-    <p>{{ session('success') }}</p>
-@endif
+<h2>Submissions</h2>
 
-<p>Total Submissions: {{ $submissions->count() }}</p>
-<a href="/admin/trash">🗑️ Deleted submissions</a>
-<table border="1" cellpadding="6">
+<div class="stats">
+    <div class="stat"><strong>{{ $submissions->count() }}</strong><span>Total submissions</span></div>
+</div>
+
+<p><a href="/admin/trash" style="color:#C8202F;">🗑️ Deleted submissions</a></p>
+
+<div class="table-wrap">
+<table>
     <tr>
         <th>ID</th>
-        <th>Full Name</th>
-        <th>Phone</th>
-        <th>Email</th>
-        <th>CPR</th>
-        <th>University</th>
-        <th>College</th>
-        <th>Supervisor Name</th>
-        <th>Research Title</th>
-        <th>Comments</th>
-        <th>Actions</th>
-        <th>Date</th>
+        <th>Representative</th>
+        <th>Contact</th>
+        <th>Academic</th>
+        <th>Research</th>
+        <th>Files</th>
+        <th>Comment</th>
         <th>Panel</th>
-
+        <th>Date</th>
+        <th>Actions</th>
     </tr>
     @foreach ($submissions as $submission)
         <tr>
             <td>{{ $submission->id }}</td>
-            <td>{{ $submission->full_name }}</td>
-            <td>{{ $submission->phone }}</td>
-            <td>{{ $submission->email }}</td>
-            <td>{{ $submission->cpr }}</td>
-            <td>{{ $submission->university }}</td>
-            <td>{{ $submission->college }}</td>
-            <td>{{ $submission->supervisor_name }}</td>
-            <td>{{ $submission->research_title }}</td>
-            <td>{{$submission->comment}}</td>
             <td>
-                <a href="/admin/open-pdf/{{ $submission->id }}" target="_blank">View</a>|
+                {{ $submission->full_name }}<br>
+                <span class="hint">CPR: {{ $submission->cpr }}</span>
+            </td>
+            <td>
+                {{ $submission->email }}<br>
+                <span class="hint">{{ $submission->phone }}</span>
+            </td>
+            <td>
+                {{ $submission->university }} – {{ $submission->college }}<br>
+                <span class="hint">{{ $submission->academic_level }} · Supervisor: {{ $submission->supervisor_name }}</span>
+            </td>
+            <td>
+                {{ $submission->research_title }}<br>
+                <span class="hint">
+                    {{ ucfirst($submission->submission_type) }}
+                    @if ($submission->team_members)
+                        · Team: {{ $submission->team_members }}
+                    @endif
+                </span>
+            </td>
+            <td>
+                <a href="/admin/open-pdf/{{ $submission->id }}" target="_blank">PDF</a><br>
+                <a href="/admin/open-presentation/{{ $submission->id }}">PPTX</a>
+            </td>
+            <td>{{ $submission->comment }}</td>
+            <td>{{ $submission->panel ?? '-' }}</td>
+            <td>{{ $submission->created_at->format('d M Y') }}</td>
+            <td>
                 <a href="/admin/submissions/{{ $submission->id }}/edit">Edit</a>
                 <form method="POST" action="/admin/submissions/{{ $submission->id }}"
-                    onsubmit="return confirm('Delete this submission?')" style="display:inline">
+                      onsubmit="return confirm('Delete this submission?')" style="margin-top:6px;">
                     @csrf
                     @method('DELETE')
-                    <button type="submit">Delete</button>
+                    <button type="submit" class="btn-small">Delete</button>
                 </form>
             </td>
-            <td>{{ $submission->created_at->format('d M Y, H:i') }}</td>
-            <td>{{ $submission->panel ?? 'Not assigned' }}</td>
         </tr>
-        @endforeach
+    @endforeach
 </table>
+</div>
+@endsection

@@ -37,20 +37,30 @@ class AdminController extends Controller
         $submission = Submissions::findOrFail($id);
 
         $validatedData = $request->validate([
-            'full_name' => 'required|string|max:255',
-            'phone' => 'required|digits:8',
-            'email' => 'required|email|max:255',
-            'cpr' => 'required|digits:9',
-            'university' => 'required|string|max:255',
-            'college' => 'required|string|max:255',
-            'supervisor_name' => 'required|string|max:255',
-            'research_title' => 'required|string|max:255',
-            'comment' => 'nullable|string|max:1000',
+        'full_name' => 'required|string|max:255',
+        'phone' => 'required|digits:8',
+        'email' => 'required|email|max:255',
+        'cpr' => 'required|digits:9',
+        'university' => 'required|string|max:255',
+        'college' => 'required|string|max:255',
+        'academic_level' => 'required|in:Bachelor,Master',
+        'supervisor_name' => 'required|string|max:255',
+        'research_title' => 'required|string|max:255',
+        'submission_type' => 'required|in:individual,group',
+        'team_members' => 'nullable|string|max:1000',
+        'panel' => 'nullable|integer|min:1',
+        'comment' => 'nullable|string|max:1000',
+
         ]);
 
-        $submission->update($validatedData);
+         if ($submission->panel != $validatedData['panel'] && $submission->scores()->count() > 0) {
+        return back()->with('error', 'This submission already has scores, so its panel cannot be changed.');
+    }
 
-        return redirect("/admin/submissions")->with('success', 'Submission updated successfully.');
+    $submission->update($validatedData);
+
+    return redirect("/admin/submissions")->with('success', 'Submission updated successfully.');
+
     }
 
     //DESTROY (soft delete)
@@ -133,5 +143,11 @@ class AdminController extends Controller
         }
 
         return view('admin.results', compact('panels', 'panel', 'judgeCounts', 'submissions'));
+        }
+        #download the presentation
+        public function openPresentation($id)
+        {
+            $submission = Submissions::findOrFail($id);
+            return Storage::download($submission->presentation_path);
         }
     }
