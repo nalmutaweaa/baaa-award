@@ -89,27 +89,36 @@ class AdminController extends Controller
     #divide submissions between panels
     public function assignPanels()
     {
-        #stop if judging already started
-        if (Score::count() > 0) {
-            return redirect('/admin/judges')->with('error', 'Judging has started. Panels cannot be changed.');
-        }
+    #panel numbers from the judges
+    $panels = User::where('role', 'judge')->whereNotNull('panel')->distinct()->orderBy('panel')->pluck('panel');
 
-        #get the panel numbers from the judges
-        $panels = User::where('role', 'judge')->whereNotNull('panel')->distinct()->orderBy('panel')->pluck('panel');
-
-        if ($panels->isEmpty()) {
-            return redirect('/admin/judges')->with('error', 'Add judges first.');
-        }
-
-        $submissions = Submissions::orderBy('id')->get();
-
-        foreach ($submissions as $index => $submission) {
-            $submission->panel = $panels[$index % $panels->count()];
-            $submission->save();
-        }
-
-        return redirect('/admin/judges')->with('success', 'Submissions sent to ' . $panels->count() . ' panels.');
+    if ($panels->isEmpty()) {
+        return redirect('/admin/judges')->with('error', 'Add judges first.');
     }
+
+    #only submissions that were not sent yet
+    $newSubmissions = Submissions::whereNull('panel')->orderBy('id')->get();
+
+    if ($newSubmissions->isEmpty()) {
+        return redirect('/admin/judges')->with('error', 'No new submissions to send.');
+    }
+
+    #how many each panel already has, like [1 => 10, 2 => 9, 3 => 10]
+    $counts = [];
+    foreach ($panels as $panel) {
+        $counts[$panel] = Submissions::where('panel', $panel)->count();
+    }
+
+    #give each new one to the panel with the fewest
+    foreach ($newSubmissions as $submission) {
+        $smallest = array_search(min($counts), $counts);
+        $submission->panel = $smallest;
+        $submission->save();
+        $counts[$smallest]++;
+    }
+
+    return redirect('/admin/judges')->with('success', $newSubmissions->count() . ' new submissions sent to the judges.');
+}
 
     //RESULTS
     #results per panel
@@ -150,4 +159,44 @@ class AdminController extends Controller
             $submission = Submissions::findOrFail($id);
             return Storage::download($submission->presentation_path);
         }
+          //EXPORT
+    #export the ticked submissions as a csv file (opens in excel)
+    public function exportCsv(Request $request)
+    {
+        $ids = $request->input('ids', []); #ticked ids, empty list if none
+
+        if (empty($ids)) {
+            return back()->with('error', 'Select at least one submission to export.');
+        }
+
+        #only the ticked submissions, with scores and average
+        $submissions = Submissions::whereIn('id', $ids)
+            ->with('scores.user')
+            ->withAvg('scores', 'score')
+            ->orderBy('panel')
+            ->orderByDesc('scores_avg_score')
+            ->get();
+
+        return response()->streamDownload(function () use ($submissions) {
+            $file = fopen('php://output', 'w'); #write straight into the download
+            fwrite($file, "\xEF\xBB\xBF"); #so excel reads arabic names correctly
+
+            #header row
+            fputcsv($file, ['Panel', 'ID', 'Name', 'Email', 'Phone', 'University', 'Level', 'Research Title', 'Scores', 'Average']);
+
+            #one row per submission
+            foreach ($submissions as $s) {
+                $scores = $s->scores->map(fn ($sc) => $sc->user->name . ': ' . ($sc->flagged ? 'issue' : $sc->score))->implode(' | ');
+
+                fputcsv($file, [
+                    $s->panel, $s->id, $s->full_name, $s->email, $s->phone,
+                    $s->university, $s->academic_level, $s->research_title,
+                    $scores, $s->scores_avg_score ? number_format($s->scores_avg_score, 2) : '-',
+                ]);
+            }
+
+            fclose($file);
+        }, 'results.csv');
     }
+}  
+    

@@ -5,6 +5,7 @@
 
 <h2>Results</h2>
 
+{{-- panel filter (separate form, GET) --}}
 <form method="GET" action="/admin/results" class="field" style="max-width: 250px;">
     <label>Show</label>
     <select name="panel" onchange="this.form.submit()">
@@ -19,6 +20,7 @@
     #is this submission scored by all its panel's judges?
     $isCompleted = fn ($s) => $s->scores_count >= ($judgeCounts[$s->panel] ?? 0);
 
+    #numbers for the stat boxes
     $total = $submissions->count();
     $completed = $submissions->filter($isCompleted)->count();
     $notStarted = $submissions->where('scores_count', 0)->count();
@@ -35,9 +37,15 @@
     <div class="stat"><strong>{{ $flagged }}</strong><span>Flagged</span></div>
 </div>
 
+{{-- export form (POST): sends the ticked ids --}}
+<form method="POST" action="/admin/results/export">
+    @csrf
+    <button type="submit" class="btn-small">Export selected (CSV)</button>
+
 <div class="table-wrap">
 <table>
     <tr>
+        <th>Select</th>
         <th>Panel</th>
         <th>Rank</th>
         <th>ID</th>
@@ -53,10 +61,11 @@
         @php
             $isFlagged = $submission->scores->contains('flagged', true);
 
+            #row color
             if ($isFlagged) {
                 $color = 'row-flag'; #amber flagged
-            } elseif ($submission->rank <= 5 && $isCompleted($submission)) {
-                $color = 'row-top'; #green top 5 of its panel
+            } elseif ($submission->rank <= 7 && $isCompleted($submission)) {
+                $color = 'row-top'; #green top 7 of its panel
             } elseif ($submission->scores_count == 0) {
                 $color = 'row-none'; #gray not graded
             } else {
@@ -64,6 +73,8 @@
             }
         @endphp
         <tr class="{{ $color }}">
+            {{-- ticked ids go to the export as a list --}}
+            <td><input type="checkbox" name="ids[]" value="{{ $submission->id }}"></td>
             <td>{{ $submission->panel }}</td>
             <td>{{ $submission->rank }}</td>
             <td>{{ $submission->id }}</td>
@@ -71,6 +82,7 @@
             <td>{{ $submission->university }}</td>
             <td>{{ $submission->research_title }}</td>
             <td>
+                {{-- each judge's score, or "issue" if flagged --}}
                 @foreach ($submission->scores as $score)
                     {{ $score->user->name }}: {{ $score->flagged ? 'issue' : $score->score }}<br>
                 @endforeach
@@ -81,6 +93,7 @@
     @endforeach
 </table>
 </div>
+</form>
 
-<p class="hint">🟩 Top 5 of each panel (completed) · ⬜ Graded · 🟧 Flagged · Gray = not graded</p>
+<p class="hint">🟩 Top 7 of each panel (completed) · ⬜ Graded · 🟧 Flagged · Gray = not graded</p>
 @endsection

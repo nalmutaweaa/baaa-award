@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html dir="@yield('dir', 'ltr')">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,10 +9,15 @@
 </head>
 <body>
 
-<div class="header">
-    <h1>Accounting Excellence Award 2027</h1>
-    <p>Bahrain Accountants & Auditors Association</p>
-</div>
+{{-- home page has its own navbar, other pages keep the red header --}}
+@hasSection('navbar')
+    @yield('navbar')
+@else
+    <div class="header">
+        <h1>Accounting Excellence Award 2027</h1>
+        <p>Bahrain Accountants & Auditors Association</p>
+    </div>
+@endif
 
 <div class="container wide">
     @if (session('success'))

@@ -40,6 +40,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('/admin/judges/{id}', [JudgeController::class, 'destroy']); #delete judge
     Route::post('/admin/assign-panels', [AdminController::class, 'assignPanels']); #send to judges
     Route::get('/admin/results', [AdminController::class, 'results']); #results
+    Route::post('/admin/results/export', [AdminController::class, 'exportCsv']); #export selected csv
+
 });
 
 #judge pages (logged in only)
