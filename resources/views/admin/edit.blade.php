@@ -86,7 +86,7 @@
         </div>
         <div class="field">
             <label>Comment</label>
-            <textarea name="comment">{{ old('comment', $submission->comment) }}</textarea>
+            <textarea name="comment" maxlength="255">{{ old('comment', $submission->comment) }}</textarea>
         </div>
     </div>
 

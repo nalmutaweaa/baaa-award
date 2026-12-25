@@ -84,7 +84,7 @@
             <td>
                 {{-- each judge's score, or "issue" if flagged --}}
                 @foreach ($submission->scores as $score)
-                    {{ $score->user->name }}: {{ $score->flagged ? 'issue' : $score->score }}<br>
+                    {{ $score->user->name ?? 'Deleted judge' }}: {{ $score->flagged ? 'issue' : $score->score }}<br>
                 @endforeach
             </td>
             <td>{{ $submission->scores_avg_score ? number_format($submission->scores_avg_score, 2) : '-' }}</td>

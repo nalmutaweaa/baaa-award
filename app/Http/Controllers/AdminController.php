@@ -7,6 +7,7 @@ use App\Models\Submissions;
 use Illuminate\Support\Facades\Storage;
 use App\Models\User;
 use App\Models\Score;
+use App\Models\Setting;
 
 class AdminController extends Controller
 {
@@ -22,6 +23,15 @@ class AdminController extends Controller
     {
         $submission = Submissions::findOrFail($id);
         return Storage::response($submission->research_path);
+    }
+
+    //OPEN / CLOSE SUBMISSIONS
+    public function toggleSubmissions()
+    {
+        $closed = Setting::submissionsClosed();
+        Setting::updateOrCreate(['key' => 'submissions_closed'], ['value' => $closed ? '0' : '1']);
+
+        return redirect('/admin')->with('success', $closed ? 'Submissions are now open.' : 'Submissions are now closed.');
     }
 
     //EDIT
@@ -49,7 +59,7 @@ class AdminController extends Controller
         'submission_type' => 'required|in:individual,group',
         'team_members' => 'nullable|string|max:1000',
         'panel' => 'nullable|integer|min:1',
-        'comment' => 'nullable|string|max:1000',
+        'comment' => 'nullable|string|max:255',
 
         ]);
 
@@ -153,11 +163,11 @@ class AdminController extends Controller
 
         return view('admin.results', compact('panels', 'panel', 'judgeCounts', 'submissions'));
         }
-        #download the presentation
+        #open the presentation pdf in browser
         public function openPresentation($id)
         {
             $submission = Submissions::findOrFail($id);
-            return Storage::download($submission->presentation_path);
+            return Storage::response($submission->presentation_path);
         }
           //EXPORT
     #export the ticked submissions as a csv file (opens in excel)
@@ -186,7 +196,7 @@ class AdminController extends Controller
 
             #one row per submission
             foreach ($submissions as $s) {
-                $scores = $s->scores->map(fn ($sc) => $sc->user->name . ': ' . ($sc->flagged ? 'issue' : $sc->score))->implode(' | ');
+                $scores = $s->scores->map(fn ($sc) => ($sc->user->name ?? 'Deleted judge') . ': ' . ($sc->flagged ? 'issue' : $sc->score))->implode(' | ');
 
                 fputcsv($file, [
                     $s->panel, $s->id, $s->full_name, $s->email, $s->phone,

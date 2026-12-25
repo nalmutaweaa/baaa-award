@@ -13,6 +13,7 @@ Route::view("/", 'welcome');
 #register page
 Route::get("/register", [SubmissionController::class, 'create']); #show the page to register
 Route::post("/register", [SubmissionController::class, 'store']); #send the data to the database
+Route::get("/register/thank-you", [SubmissionController::class, 'thankYou']); #confirmation page
 
 #login page
 Route::get("/login", [LoginController::class, 'show'])->name('login');
@@ -22,6 +23,7 @@ Route::post("/logout", [LoginController::class, 'logout']);
 #admin (only admin after login)
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::view("/admin", 'admin.dashboard'); #dashboard
+    Route::post("/admin/toggle-submissions", [AdminController::class, 'toggleSubmissions']); #open/close submissions
 
     #submissions
     Route::get("/admin/submissions", [AdminController::class, 'index']); #show all submissions
@@ -31,7 +33,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get("/admin/open-pdf/{id}", [AdminController::class, 'openPdf']); #open the pdf
     Route::get("/admin/trash", [AdminController::class, 'trash']); #show deleted submissions
     Route::post('/admin/submissions/{id}/restore', [AdminController::class, 'restore']); #restore
-    Route::get("/admin/open-presentation/{id}", [AdminController::class, 'openPresentation']); #download pptx
+    Route::get("/admin/open-presentation/{id}", [AdminController::class, 'openPresentation']); #open presentation pdf
 
 
     #judges
@@ -47,7 +49,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
 #judge pages (logged in only)
 Route::middleware(['auth', 'judge'])->group(function () {
     Route::get('/judge', [ScoringController::class, 'index']); #my submissions
-    Route::get('/judge/pdf/{id}', [ScoringController::class, 'openPdf']); #open pdf
     Route::post('/judge/score/{id}', [ScoringController::class, 'store']); #save score
-    Route::get('/judge/presentation/{id}', [ScoringController::class, 'openPresentation']); #download pptx
+    Route::get('/judge/presentation/{id}', [ScoringController::class, 'openPresentation']); #open presentation pdf
 });

@@ -17,12 +17,6 @@ class ScoringController extends Controller
         $myScores = Score::where('user_id', $judge->id)->get()->keyBy('submission_id');
         return view('judge.index', compact('judge', 'submissions', 'myScores')); #show these in the judge index page
     }
-    //open pdf for their own panel (make sure they can't open other panels)
-    public function openPdf($id)
-    {
-        $submission = Submissions::where('panel', auth()->user()->panel)->findOrFail($id);
-        return Storage::response($submission->research_path);
-    }
     // Save score
     public function store(Request $request, $id)
     {
@@ -30,7 +24,7 @@ class ScoringController extends Controller
         #store 
         $data = $request->validate([
             'score' =>'nullable|required_unless:flagged,1|numeric|min:0|max:20', #out of 20
-            'comments' => 'nullable|string|max:1000',
+            'comments' => 'nullable|string|max:255',
         ]);
         $flagged = $request->has('flagged'); #ture if ticked
 
@@ -45,10 +39,10 @@ class ScoringController extends Controller
         return redirect('/judge')->with('success','Score saved for submission #' . $submission->id);
     }
 
-    //download the presentation, only for their own panel
+    //open the presentation pdf, only for their own panel (judges don't see the full research)
     public function openPresentation($id)
     {
         $submission = Submissions::where('panel', auth()->user()->panel)->findOrFail($id);
-        return Storage::download($submission->presentation_path);
+        return Storage::response($submission->presentation_path);
     }
 }

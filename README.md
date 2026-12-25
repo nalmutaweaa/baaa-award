@@ -1,59 +1,181 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# BAAA Accounting Excellence Award 2027
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website for the **Accounting Excellence Award 2027** (second edition) of the Bahrain Accountants & Auditors Association.
+Students submit their research online, judges score the presentations, and the admin manages everything and exports the results.
 
-## About Laravel
+Built with **Laravel 12** (PHP), Blade templates and plain CSS. No JavaScript build step: there is no `npm` and no Vite.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Main features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. Public pages (students)
+- **Home page** (`/`) in **English and Arabic** (`/?lang=ar`, right-to-left). It shows who can take part, the general rules, the documents to submit, a download link for the presentation template, the research topics, key dates and contact details.
+- **AI assistant**: a Voiceflow chatbot bubble on the home page. It's loaded from Voiceflow's servers, and the project ID is in `resources/views/welcome.blade.php`.
+- **Registration form** (`/register`): representative details, academic information, research details (individual or group), plus two uploads:
+  - Full research report, **PDF**, max 10 MB
+  - Presentation, **PDF**, max 20 MB. Students fill in the PowerPoint template (`public/images/Submission Template.pptx`), remove any personal information and save it as PDF.
+- **Confirmation page** (`/register/thank-you`) showing the student's submission ID.
+- When the admin closes submissions, the form shows a "Submissions are closed" page and the home page button turns grey.
 
-## Learning Laravel
+### 2. Judges (`/judge`)
+- Sign in at `/login` with an email and a 4-digit PIN.
+- Each judge belongs to a **panel** and sees **only their panel's submissions**.
+- Judges see **only the presentation** (opened in the browser), not the full research or the student's personal details.
+- They score each submission out of 20 with an optional comment, or tick **"Report issue"** instead of scoring. They can change their score later.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 3. Admin (`/admin`)
+- **Open / close submissions** with one button on the dashboard.
+- **Submissions**: view all submissions, open both PDFs, edit details, delete (soft delete, with a **Trash** page to restore).
+- **Judges and panels**: add judges (name, email, PIN, panel number) and delete judges. A deleted judge's scores are kept.
+- **Send to judges**: divides unassigned submissions between the panels, always giving the next one to a panel with the fewest. It can be pressed again later. Only new submissions are sent, and earlier ones stay where they are.
+- **Results**: filter by one panel or all panels. Shows each judge's score, the average, the rank within the panel and how many judges have scored. Rows are coloured: top 7 of each panel, flagged, not graded.
+- **Export to CSV**: tick submissions and download them as a CSV that opens in Excel, with Arabic names supported.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## Requirements
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Item | Version / note |
+|---|---|
+| PHP | **8.2 or newer**, with the extensions Laravel needs: `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `tokenizer`, `xml`, `ctype`, `bcmath` |
+| Composer | 2.x |
+| Database | **MySQL 8** (or MariaDB 10.6+). SQLite is only used by the automated tests. |
+| Web server | Apache or Nginx, with the document root pointing to the **`public/`** folder |
+| HTTPS | Required in production. Students upload personal data. |
 
-### Premium Partners
+**PHP upload limits** must allow both files in one form (about 30 MB in total). In `php.ini`:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```ini
+upload_max_filesize = 25M
+post_max_size = 35M
+```
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Installation
 
-## Code of Conduct
+```bash
+git clone https://github.com/nalmutaweaa/baaa-award.git
+cd baaa-award
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+composer install --no-dev --optimize-autoloader   # leave out --no-dev on a local machine
+cp .env.example .env
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+Edit `.env`:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```env
+APP_NAME="BAAA Award"
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://your-domain.com
 
-## License
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=baaa_award
+DB_USERNAME=...
+DB_PASSWORD=...
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+LOG_LEVEL=error
+```
+
+Create the empty database in MySQL. Then create all the tables:
+
+```bash
+php artisan migrate --force
+```
+
+There is **no SQL file to import**. The tables are created from the migration files in `database/migrations`.
+
+### Create the admin account
+
+```bash
+php artisan make:admin
+```
+
+It asks for a name, email and password. Running it again with the same email resets that admin's password.
+Judges are **not** created this way. The admin adds them from the **Judges** page.
+
+> ⚠️ **Do not run `php artisan db:seed` on the live server.** The seeder is for local development only. It creates test accounts with known passwords and fake submissions.
+
+### Production optimisations
+
+```bash
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+Run these again after every update. Also run `php artisan migrate --force` if new migrations were added.
+
+### Folder permissions
+
+The web server must be able to write to:
+
+```
+storage/
+bootstrap/cache/
+```
+
+---
+
+## Where the uploaded files are
+
+Uploads are stored **privately** in `storage/app/private/submissions/` under random file names. They can't be reached by URL. They're only served through the logged-in admin and judge pages.
+
+**Back up this folder together with the database.** It contains every student's files.
+
+---
+
+## Main files
+
+| What | Where |
+|---|---|
+| URLs | `routes/web.php` |
+| Registration, thank-you page, closed check | `app/Http/Controllers/SubmissionController.php` |
+| Admin: submissions, panels, results, CSV, open/close | `app/Http/Controllers/AdminController.php` |
+| Admin: add / delete judges | `app/Http/Controllers/JudgeController.php` |
+| Judge scoring | `app/Http/Controllers/ScoringController.php` |
+| Login / logout | `app/Http/Controllers/LoginController.php` |
+| Admin / judge access checks | `app/Http/Middleware/IsAdmin.php`, `IsJudge.php` |
+| Models | `app/Models/` (`Submissions`, `Score`, `User`, `Setting`) |
+| Pages | `resources/views/` (`welcome`, `register`, `thank-you`, `closed`, `login`, `admin/*`, `judge/*`) |
+| Styles | `public/css/style.css` |
+| Images and presentation template | `public/images/` |
+| `make:admin` command | `routes/console.php` |
+
+### Database tables
+
+- `users`: admins and judges (`role` = `admin` or `judge`; judges also have a `panel`)
+- `submissions`: student submissions, file paths and the assigned `panel` (soft deletes)
+- `scores`: one score per judge per submission (score out of 20, comment, `flagged`)
+- `settings`: site settings (currently only `submissions_closed`)
+- `judges`: unused. Judges are stored in `users`.
+
+---
+
+## Testing (optional)
+
+Automated tests cover the whole process: submitting, PDF-only uploads, sending to panels, judges seeing only their panel, scoring, results and panel filter, CSV export, login, closing submissions and `make:admin`.
+They use a temporary in-memory SQLite database (see `phpunit.xml`), so **they never touch the real database**. They need the PHP `pdo_sqlite` extension and the dev dependencies (`composer install` without `--no-dev`).
+
+```bash
+php artisan test
+```
+
+Test file: `tests/Feature/AwardFlowTest.php`.
+
+---
+
+## Running locally (development)
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed     # local only: creates test admin, judges and submissions
+php artisan serve              # http://127.0.0.1:8000
+```

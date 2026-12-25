@@ -50,8 +50,8 @@
                 </span>
             </td>
             <td>
-                <a href="/admin/open-pdf/{{ $submission->id }}" target="_blank">PDF</a><br>
-                <a href="/admin/open-presentation/{{ $submission->id }}">PPTX</a>
+                <a href="/admin/open-pdf/{{ $submission->id }}" target="_blank">Research</a><br>
+                <a href="/admin/open-presentation/{{ $submission->id }}" target="_blank">Presentation</a>
             </td>
             <td>{{ $submission->comment }}</td>
             <td>{{ $submission->panel ?? '-' }}</td>

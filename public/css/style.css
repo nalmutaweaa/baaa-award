@@ -100,6 +100,7 @@ body {
     text-decoration: none;
 }
 .btn:hover { background: #a51a26; }
+.btn-closed, .btn-closed:hover { background: #bbb; cursor: default; }
 
 /* messages */
 .success {
@@ -271,8 +272,16 @@ td a { color: #C8202F; }
     font-size: 14px;
 }
 
-/* soft flash when you jump to a section */
-h3:target, h4:target { animation: flash 1.5s; }
+/* sections: the whole section flashes when you jump to it from the navbar */
+.sec, .sec-target { border-radius: 10px; scroll-margin-top: 90px; }
+.sec { margin: 12px -10px 0; padding: 4px 10px 10px; }
+.sec > h3:first-child { margin-top: 10px; }
+.side-block.sec-target { margin-inline: -10px; padding: 6px 10px; }
+.sec:target, .sec-target:target { animation: flash 2s; }
+
+/* contact */
+.contact p { margin: 4px 0; font-size: 14px; }
+.contact a { color: #C8202F; text-decoration: none; }
 @keyframes flash {
     from { background: #fdecee; }
     to { background: transparent; }
@@ -284,15 +293,16 @@ h3:target, h4:target { animation: flash 1.5s; }
     background: #fdecee;
     color: #a51a26;
     border-radius: 20px;
-    padding: 5px 12px;
-    font-size: 13px;
+    padding: 3px 10px;
+    font-size: 12px;
 }
+.tags { gap: 6px; }
 
 /* slideshow */
 .slideshow {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1; /* taller so both columns end together */
     border-radius: 12px;
     overflow: hidden;
 }
@@ -316,6 +326,9 @@ h3:target, h4:target { animation: flash 1.5s; }
     color: #C8202F;
     scroll-margin-top: 90px;
 }
+/* compact dates table */
+.side-block table { font-size: 13px; }
+.side-block td { padding: 5px 8px; line-height: 1.5; }
 .btn-full {
     display: block;
     text-align: center;
@@ -349,8 +362,22 @@ h3:target, h4:target { animation: flash 1.5s; }
 }
 .btn-outline:hover { background: #C8202F; color: white; }
 
-.ai-link { text-align: center; font-size: 14px; margin-top: 18px; }
-.ai-link a { color: #C8202F; }
+
+/* thank you page */
+.thanks { text-align: center; padding: 20px 0; }
+.thanks .icon { font-size: 48px; }
+.thanks h2 { color: #C8202F; font-weight: 500; margin: 10px 0 6px; }
+.thanks .id-box {
+    display: inline-block;
+    margin: 18px 0;
+    padding: 14px 40px;
+    border: 1px dashed #C8202F;
+    border-radius: 10px;
+    background: #fffafa;
+}
+.thanks .id-box span { display: block; font-size: 13px; color: #777; }
+.thanks .id-box strong { font-size: 34px; color: #C8202F; letter-spacing: 2px; }
+.thanks p { line-height: 1.7; font-size: 14px; max-width: 520px; margin: 8px auto; }
 
 html { scroll-behavior: smooth; }
 
@@ -361,6 +388,7 @@ html { scroll-behavior: smooth; }
     .container { margin: 0; border-radius: 0; padding: 20px; }
     .home { flex-direction: column-reverse; }
     .home-side { width: 100%; }
+    .slideshow { aspect-ratio: 4 / 3; } /* not too tall on phones */
     .navbar { padding: 10px 16px; }
     .navbar .links { margin-inline-start: 0; }
 }

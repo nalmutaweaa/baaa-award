@@ -20,7 +20,7 @@ class Submissions extends Model
         'research_title',
         'research_path',
         'comment', 
-        'presentation_path', 'academic_level', 'submission_type', 'team_members',
+        'presentation_path', 'academic_level', 'submission_type', 'team_members', 'panel',
 
     ];
 

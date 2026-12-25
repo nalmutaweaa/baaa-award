@@ -110,7 +110,7 @@
 
             <div class="field">
                 <label>Comment (optional)</label>
-                <textarea name="comment" placeholder="For example, if this is a resubmission">{{ old('comment') }}</textarea>
+                <textarea name="comment" maxlength="255" placeholder="For example, if this is a resubmission">{{ old('comment') }}</textarea>
             </div>
         </div>
 
@@ -124,9 +124,9 @@
                     <p class="hint">Max 10 MB</p>
                 </div>
                 <div class="field">
-                    <label>Presentation (PPTX)</label>
-                    <input type="file" name="presentation" accept=".pptx" required>
-                    <p class="hint">Official template, max 20 MB</p>
+                    <label>Presentation (PDF)</label>
+                    <input type="file" name="presentation" accept=".pdf" required>
+                    <p class="hint">Official template saved as PDF, with no names or personal information. Max 20 MB</p>
                 </div>
             </div>
         </div>

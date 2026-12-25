@@ -16,14 +16,14 @@
     <div class="stat"><strong>{{ $submissions->count() - $myScores->count() }}</strong><span>Remaining</span></div>
 </div>
 
-<p class="hint">Score each research out of 20. If there is a problem with a submission, tick "Report issue" instead of scoring.</p>
+<p class="hint">Score each presentation out of 20. If there is a problem with a submission, tick "Report issue" instead of scoring.</p>
 
 <div class="table-wrap">
 <table>
     <tr>
         <th>ID</th>
         <th>Research Title</th>
-        <th>Files</th>
+        <th>Presentation</th>
         <th>Score (out of 20)</th>
         <th>Comment</th>
         <th></th>
@@ -34,8 +34,7 @@
             <td>{{ $submission->id }}</td>
             <td>{{ $submission->research_title }}</td>
             <td>
-                <a href="/judge/pdf/{{ $submission->id }}" target="_blank">PDF</a><br>
-                <a href="/judge/presentation/{{ $submission->id }}">PPTX</a>
+                <a href="/judge/presentation/{{ $submission->id }}" target="_blank">Open</a>
             </td>
             <form method="POST" action="/judge/score/{{ $submission->id }}">
                 @csrf
@@ -49,7 +48,7 @@
                     </label>
                 </td>
                 <td>
-                    <textarea name="comments" placeholder="Optional"
+                    <textarea name="comments" placeholder="Optional" maxlength="255"
                               style="width:100%; min-height:50px; padding:8px; border:1px solid #ddd; border-radius:6px; font-family:inherit;">{{ $myScore->comments ?? '' }}</textarea>
                 </td>
                 <td>

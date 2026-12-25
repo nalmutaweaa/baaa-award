@@ -39,6 +39,6 @@ class JudgeController extends Controller
     public function destroy($id)
     {
         User::where('role', 'judge')->findOrFail($id)->delete();
-        return redirect('/admin/judges')->with('success', 'Judge deleted.');
+        return redirect('/admin/judges')->with('success', 'Judge deleted. Their scores are kept.');
     }
 }
