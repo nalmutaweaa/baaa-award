@@ -2,7 +2,7 @@
 
 body {
     margin: 0;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', 'Noto Sans Arabic', sans-serif;
     background: #f7f7f7;
     color: #222;
 }
@@ -302,7 +302,7 @@ td a { color: #C8202F; }
 .slideshow {
     position: relative;
     width: 100%;
-    aspect-ratio: 1 / 1; /* taller so both columns end together */
+    aspect-ratio: 1 / 1; /* square so both columns end together */
     border-radius: 12px;
     overflow: hidden;
 }
@@ -379,6 +379,25 @@ td a { color: #C8202F; }
 .thanks .id-box strong { font-size: 34px; color: #C8202F; letter-spacing: 2px; }
 .thanks p { line-height: 1.7; font-size: 14px; max-width: 520px; margin: 8px auto; }
 
+/* home page: wider card and slightly smaller text (about 90%) */
+.container.wide:has(.home) { max-width: 1360px; padding: 26px 34px; margin: 20px auto; }
+.home { font-size: 14px; gap: 44px; }
+.home h2 { font-size: 22px; }
+.home-text h3 { font-size: 15px; margin-top: 20px; }
+.home-text ul, .home-text ol { font-size: 13px !important; line-height: 1.75 !important; }
+.home-text p { font-size: 13px !important; }
+.side-block h4 { font-size: 14px; }
+.side-block table { font-size: 12.5px; }
+.contact p { font-size: 13px; }
+.download-box { padding: 12px 14px; }
+.download-box strong { font-size: 13px; }
+.home .btn-outline { font-size: 13px; padding: 7px 16px; }
+.home .btn-full { font-size: 14px; padding: 11px 20px; }
+.navbar { padding: 8px 28px; }
+.navbar img { height: 36px; }
+.navbar .title { font-size: 14px; }
+.navbar a { font-size: 13px; padding: 5px 10px; }
+
 html { scroll-behavior: smooth; }
 
 
@@ -386,9 +405,11 @@ html { scroll-behavior: smooth; }
 @media (max-width: 800px) {
     .row { flex-direction: column; gap: 0; }
     .container { margin: 0; border-radius: 0; padding: 20px; }
-    .home { flex-direction: column-reverse; }
+    .home { flex-direction: column; } /* phones: text first, then photos, dates and the button */
+    .home-text { width: 100%; }
     .home-side { width: 100%; }
     .slideshow { aspect-ratio: 4 / 3; } /* not too tall on phones */
+    .container.wide:has(.home) { margin: 0; padding: 20px; border-radius: 0; }
     .navbar { padding: 10px 16px; }
     .navbar .links { margin-inline-start: 0; }
 }

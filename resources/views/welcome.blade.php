@@ -9,12 +9,12 @@
         'title' => 'جائزة التميز المحاسبي 2027',
         'subtitle' => 'النسخة الثانية – جمعية المحاسبين والمراجعين البحرينية',
         'intro' => 'تدعو جمعية المحاسبين والمراجعين البحرينية طلبة الجامعات والخريجين الجدد للمشاركة في جائزة التميز المحاسبي 2027، التي تهدف إلى إبراز البحوث المتميزة في مجال المحاسبة والتدقيق.',
-        'nav' => ['eligibility' => 'الأهلية', 'rules' => 'الشروط', 'requirements' => 'المستندات', 'template' => 'النموذج', 'topics' => 'المجالات', 'dates' => 'المواعيد', 'contact' => 'تواصل معنا'],
+        'nav' => ['eligibility' => 'الأهلية', 'rules' => 'الشروط', 'requirements' => 'المستندات', 'template' => 'النموذج', 'dates' => 'المواعيد', 'contact' => 'تواصل معنا'],
         'switch' => 'English',
 
         'eligibility' => 'من يحق له المشاركة؟',
         'eligibility_list' => [
-            'طلبة السنة النهائية والخريجون الجدد من الجامعات الحكومية والخاصة في مملكة البحرين.',
+            'طلبة السنة الجامعية النهائية وحديثو التخرج في تخصص المحاسبة وفروعها من الجامعات الحكومية والخاصة في مملكة البحرين.',
             'طلبة البكالوريوس والماجستير.',
             'البحوث ومشاريع التخرج المنجزة والمعتمدة أكاديمياً خلال العامين 2025/2026 أو 2026/2027.',
         ],
@@ -37,6 +37,7 @@
         'rules_list' => [
             'أن يكون البحث أو المشروع مكتملاً ومرتبطاً مباشرة بالمحاسبة أو التدقيق.',
             'تُقبل المشاركات الفردية والجماعية، ولا يجوز إدراج أي مشارك في أكثر من بحث واحد.',
+            'يُشترط أن يكون مقدم البحث الفردي بحريني الجنسية، أما في البحوث الجماعية، فيكفي أن يكون أحد أعضاء الفريق البحثي بحريني الجنسية.',
             'أن يكون التقرير البحثي والعرض التقديمي باللغة الإنجليزية أو العربية.',
             'الالتزام بنموذج العرض الرسمي وتقديم التقرير البحثي الكامل قبل الموعد النهائي.',
             'أن يكون البحث أصيلاً، مع توثيق المصادر واحترام حقوق الملكية الفكرية.',
@@ -44,16 +45,6 @@
             'لا تُقبل البحوث الفائزة في النسخة السابقة.',
         ],
 
-        'topics' => 'ما هي المجالات البحثية المقبولة؟',
-        'topics_list' => [
-            'المحاسبة المالية والإدارية ومحاسبة التكاليف',
-            'التدقيق والتقارير المالية',
-            'نظم المعلومات المحاسبية',
-            'الحوكمة والرقابة الداخلية',
-            'الاستدامة ومعايير ESG',
-            'المحاسبة الضريبية والإسلامية والجنائية',
-            'تحليل البيانات والتحول الرقمي والذكاء الاصطناعي',
-        ],
 
         'start' => 'ابدأ التقديم',
         'closed' => 'التقديم مغلق',
@@ -61,27 +52,27 @@
         'dates_list' => [
             ['1/1/2027', 'فتح باب المشاركة'],
             ['30/6/2027', 'آخر موعد للتقديم'],
-            ['يُعلن لاحقاً', 'التواصل مع أفضل الباحثين للمرحلة الثانية'],
+            ['سيتم الإعلان لاحقاً', 'التواصل مع المتأهلين للمرحلة الثانية'],
         ],
         'template_title' => 'نموذج العرض التقديمي الرسمي',
-        'template_hint' => 'املأ النموذج ثم احفظه بصيغة PDF قبل رفعه',
+        'template_hint' => '',
         'download' => 'تحميل',
         'ask' => 'اسأل عن أي استفسار يخص الجائزة',
-        'caption' => 'من حفل النسخة الأولى',
+        'caption' => 'النسخة الأولى من حفل ختام جائزة التميز المحاسبي وإعلان الفائزين',
         'contact' => 'تواصل معنا',
         'phone' => 'الهاتف:',
         'email' => 'البريد الإلكتروني:',
         'ai' => 'المساعد الذكي:',
     ] : [
         'title' => 'Accounting Excellence Award 2027',
-        'subtitle' => 'Second Edition – BAAA',
-        'intro' => 'The Bahrain Accountants Association invites university students and recent graduates to participate in the Accounting Excellence Award 2027, recognizing outstanding research in accounting and auditing.',
-        'nav' => ['eligibility' => 'Eligibility', 'rules' => 'Rules', 'requirements' => 'Documents', 'template' => 'Template', 'topics' => 'Topics', 'dates' => 'Dates', 'contact' => 'Contact'],
+        'subtitle' => 'Second Edition – Bahrain Accountants & Auditors Association',
+        'intro' => 'Bahrain Accountants & Auditors Association invites university students and recent graduates to participate in the Accounting Excellence Award 2027, recognizing outstanding research in accounting and auditing.',
+        'nav' => ['eligibility' => 'Eligibility', 'rules' => 'Rules', 'requirements' => 'Documents', 'template' => 'Template', 'dates' => 'Dates', 'contact' => 'Contact'],
         'switch' => 'العربية',
 
         'eligibility' => 'Who is eligible?',
         'eligibility_list' => [
-            'Final-year university students and recent graduates from public and private universities in Bahrain.',
+            'Final-year university students and recent graduates majoring in accounting or related fields from public and private universities in Bahrain.',
             "Bachelor's and Master's degree students.",
             'Research or graduation projects completed and academically approved during 2025/2026 or 2026/2027.',
         ],
@@ -104,6 +95,7 @@
         'rules_list' => [
             'The research or project must be complete and directly related to accounting or auditing.',
             'Individual and group submissions are accepted; no participant may be listed on more than one submission.',
+            'For individual submissions, the participant must be Bahraini; for group submissions, at least one team member must be Bahraini.',
             'The research report and presentation must be in English or Arabic.',
             'Use the official presentation template and submit the full research report before the deadline.',
             'The research must be original, with sources cited and intellectual property respected.',
@@ -111,16 +103,7 @@
             'Research that won in the previous edition is not accepted.',
         ],
 
-        'topics' => 'What research topics are accepted?',
-        'topics_list' => [
-            'Financial, Managerial and Cost Accounting',
-            'Auditing and Financial Reporting',
-            'Accounting Information Systems',
-            'Governance and Internal Controls',
-            'Sustainability and ESG',
-            'Tax, Islamic and Forensic Accounting',
-            'Data Analytics, Digital Transformation and AI',
-        ],
+    
 
         'start' => 'Start your submission',
         'closed' => 'Submissions are closed',
@@ -128,13 +111,13 @@
         'dates_list' => [
             ['1/1/2027', 'Applications open'],
             ['30/6/2027', 'Submission deadline'],
-            ['TBA', 'Top researchers contacted for second round'],
+            ['To be announced', 'Finalists contacted for the second round'],
         ],
         'template_title' => 'Official Presentation Template',
-        'template_hint' => 'Fill it in, then save it as a PDF before uploading',
+        'template_hint' => '',
         'download' => 'Download',
         'ask' => 'Ask any question about the award',
-        'caption' => 'From the first edition ceremony',
+        'caption' => 'The first Accounting Excellence Award closing ceremony and winner announcement',
         'contact' => 'Contact us',
         'phone' => 'Phone:',
         'email' => 'Email:',
@@ -201,7 +184,9 @@
         <div class="download-box sec-target" id="template" style="margin-top:16px;">
             <div>
                 <strong>📄 {{ $t['template_title'] }}</strong>
-                <span>{{ $t['template_hint'] }}</span>
+                @if ($t['template_hint'])
+                    <span>{{ $t['template_hint'] }}</span>
+                @endif
             </div>
             <a href="{{ asset('images/Submission%20Template.pptx') }}" download="Submission Template.pptx" class="btn-outline">⬇ {{ $t['download'] }}</a>
         </div>
@@ -211,21 +196,12 @@
     {{-- right: what to do --}}
     <div class="home-side">
         <div class="slideshow">
-            <img src="{{ asset('images/img1.jpeg') }}" class="active" alt="Award ceremony">
-            <img src="{{ asset('images/img2.jpeg') }}" alt="Award ceremony">
-            <img src="{{ asset('images/img3.jpeg') }}" alt="Award ceremony">
-            <img src="{{ asset('images/img4.jpeg') }}" alt="Award ceremony">
+            @for ($i = 1; $i <= 11; $i++)
+                <img src="{{ asset('images/img' . $i . '.jpeg') }}" @class(['active' => $i == 1]) alt="Award ceremony">
+            @endfor
         </div>
         <p class="hint" style="text-align:center;">{{ $t['caption'] }}</p>
 
-        <div class="side-block sec-target" id="topics">
-            <h4>{{ $t['topics'] }}</h4>
-            <div class="tags">
-                @foreach ($t['topics_list'] as $item)
-                    <span class="tag">{{ $item }}</span>
-                @endforeach
-            </div>
-        </div>
 
         <div class="side-block sec-target" id="dates">
             <h4>{{ $t['dates'] }}</h4>
